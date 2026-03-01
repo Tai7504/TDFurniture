@@ -1,0 +1,49 @@
+﻿@using TDFurniture.Models
+@using TDFurniture.Helpers
+@model List<Article>
+
+<section class="awe-section-9">
+    <div class="container section_blogs">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="new_title">
+                    <h2>
+                        <a asp-route="ArticleList">BLOG NỘI THẤT</a>
+                    </h2>
+                </div>
+
+                <div class="owl-blog slick">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <div class="news-items">
+                                <a class="clearfix item-blogs"
+                                   asp-route="ArticleDetail"
+                                   asp-route-catId="@(item.ArticleCategoryId ?? 0)"
+                                   asp-route-id="@item.ArticleId"
+                                   asp-route-title="@item.Title?.ToUrlFormat()">
+                                    <div class="article-image">
+                                        <img class="lazy img-responsive center-block"
+                                             src='@item.Avatar'
+                                             data-src='@item.Avatar' />
+                                    </div>
+                                    <h3 class="line-clamps">
+                                        @item.Title
+                                    </h3>
+                                </a>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <div>
+                    <a asp-route="ArticleList" class="slick-view-more right">
+                        <i class="fa fa-caret-right"></i>
+                        Xem tất cả
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
